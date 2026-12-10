@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Memory Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>🎄 Christmas Shop</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#trees">Christmas Trees</a>
+            <a href="index.html#gifts">Gifts</a>
+            <a href="index.html#decorations">Decorations</a>
+            <a href="game.html" aria-current="page">Game</a>
+        </nav>
+    </header>
+
+    <main class="game-page">
+        <div class="game-intro">
+            <h2>🎁 Christmas Memory Match</h2>
+            <p>Find all eight matching pairs of festive pictures!</p>
+        </div>
+
+        <div class="game-stats" aria-label="Game statistics">
+            <div class="game-stat">
+                <span class="game-stat-label">Moves</span>
+                <span id="moves">0</span>
+            </div>
+            <div class="game-stat">
+                <span class="game-stat-label">Time</span>
+                <span id="timer">00:00</span>
+            </div>
+            <div class="game-stat">
+                <span class="game-stat-label">Pairs</span>
+                <span id="pairs">0 / 8</span>
+            </div>
+        </div>
+
+        <div id="game-board" class="game-board" aria-label="Christmas memory cards"></div>
+        <p id="game-status" class="game-status" role="status" aria-live="polite">
+            Pick any two cards to find a match.
+        </p>
+        <button id="restart" class="game-reset" type="button">Start New Game</button>
+    </main>
+
+    <footer>
+        <h2>🎅 Merry Christmas!</h2>
+        <p>© 2026 Christmas Shop. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const symbols = ["🎄", "🎁", "🔔", "⭐", "🧦", "🍪", "🕯️", "❄️"];
+        const board = document.getElementById("game-board");
+        const movesDisplay = document.getElementById("moves");
+        const timerDisplay = document.getElementById("timer");
+        const pairsDisplay = document.getElementById("pairs");
+        const statusDisplay = document.getElementById("game-status");
+        let firstCard = null;
+        let lockBoard = false;
+        let moves = 0;
+        let matchedPairs = 0;
+        let elapsedSeconds = 0;
+        let timerInterval = null;
+        let mismatchTimeout = null;
+
+        function shuffle(cards) {
+            for (let index = cards.length - 1; index > 0; index--) {
+                const randomIndex = Math.floor(Math.random() * (index + 1));
+                [cards[index], cards[randomIndex]] = [cards[randomIndex], cards[index]];
+            }
+            return cards;
+        }
+
+        function updateTimer() {
+            const minutes = String(Math.floor(elapsedSeconds / 60)).padStart(2, "0");
+            const seconds = String(elapsedSeconds % 60).padStart(2, "0");
+            timerDisplay.textContent = `${minutes}:${seconds}`;
+        }
+
+        function startTimer() {
+            if (timerInterval !== null) return;
+            timerInterval = setInterval(() => {
+                elapsedSeconds++;
+                updateTimer();
+            }, 1000);
+        }
+
+        function handleCardClick(card) {
+            if (lockBoard || card.disabled || card === firstCard) return;
+
+            card.textContent = card.dataset.symbol;
+            card.classList.add("is-revealed");
+            card.setAttribute("aria-label", `Revealed ${card.dataset.name}`);
+            startTimer();
+
+            if (!firstCard) {
+                firstCard = card;
+                return;
+            }
+
+            moves++;
+            movesDisplay.textContent = moves;
+
+            if (firstCard.dataset.symbol === card.dataset.symbol) {
+                firstCard.disabled = true;
+                card.disabled = true;
+                firstCard.classList.add("is-matched");
+                card.classList.add("is-matched");
+                firstCard.setAttribute("aria-label", `Matched ${firstCard.dataset.name}`);
+                card.setAttribute("aria-label", `Matched ${card.dataset.name}`);
+                firstCard = null;
+                matchedPairs++;
+                pairsDisplay.textContent = `${matchedPairs} / ${symbols.length}`;
+
+                if (matchedPairs === symbols.length) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    statusDisplay.textContent = `You found every pair in ${moves} moves! Merry Christmas!`;
+                }
+                return;
+            }
+
+            lockBoard = true;
+            const previousCard = firstCard;
+            firstCard = null;
+            mismatchTimeout = setTimeout(() => {
+                [previousCard, card].forEach(mismatchedCard => {
+                    mismatchedCard.textContent = "?";
+                    mismatchedCard.classList.remove("is-revealed");
+                    mismatchedCard.setAttribute("aria-label", "Hidden Christmas card");
+                });
+                lockBoard = false;
+                mismatchTimeout = null;
+            }, 800);
+        }
+
+        function createBoard() {
+            const cards = shuffle([...symbols, ...symbols]);
+            board.replaceChildren();
+
+            cards.forEach(symbol => {
+                const card = document.createElement("button");
+                card.type = "button";
+                card.className = "memory-card";
+                card.textContent = "?";
+                card.dataset.symbol = symbol;
+                card.dataset.name = `Christmas picture ${symbols.indexOf(symbol) + 1}`;
+                card.setAttribute("aria-label", "Hidden Christmas card");
+                card.addEventListener("click", () => handleCardClick(card));
+                board.appendChild(card);
+            });
+        }
+
+        function startNewGame() {
+            clearInterval(timerInterval);
+            clearTimeout(mismatchTimeout);
+            timerInterval = null;
+            mismatchTimeout = null;
+            firstCard = null;
+            lockBoard = false;
+            moves = 0;
+            matchedPairs = 0;
+            elapsedSeconds = 0;
+            movesDisplay.textContent = "0";
+            pairsDisplay.textContent = `0 / ${symbols.length}`;
+            updateTimer();
+            statusDisplay.textContent = "Pick any two cards to find a match.";
+            createBoard();
+        }
+
+        document.getElementById("restart").addEventListener("click", startNewGame);
+        startNewGame();
+    </script>
+</body>
+
+</html>

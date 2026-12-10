@@ -1,0 +1,622 @@
+
+/* =========================
+   GENERAL SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f8f8;
+    color: #333;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    background: #14532d;
+    color: white;
+    padding: 22px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 26px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ffcccc;
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    min-height: 420px;
+
+    background:
+        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        url("https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1600");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: white;
+    padding: 40px 20px;
+}
+
+.hero h2 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.shop-btn {
+    display: inline-block;
+    background: white;
+    color: #b91c1c;
+    padding: 15px 35px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.shop-btn:hover {
+    background: #14532d;
+    color: white;
+}
+
+
+/* =========================
+   GENERAL SECTIONS
+========================= */
+
+section {
+    padding: 65px 25px;
+}
+
+.section-title {
+    text-align: center;
+    color: #14532d;
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+
+/* =========================
+   CHRISTMAS TREE
+========================= */
+
+.big-tree {
+    max-width: 1100px;
+    margin: auto;
+
+    background: white;
+    padding: 20px;
+
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #ddd;
+
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.big-tree img {
+    width: 60%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.tree-info {
+    flex: 1;
+}
+
+.tag {
+    display: inline-block;
+    background: #b91c1c;
+    color: white;
+    padding: 7px 12px;
+    font-size: 12px;
+    border-radius: 4px;
+}
+
+.tree-info h3 {
+    color: #14532d;
+    font-size: 25px;
+    margin: 20px 0;
+}
+
+.tree-info p {
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.tree-info .price {
+    color: #b91c1c;
+}
+
+.tree-info label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+
+/* =========================
+   PRODUCT SECTIONS
+========================= */
+
+.products {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    width: 280px;
+    padding: 15px;
+
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #ddd;
+
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 20px #ccc;
+}
+
+.card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.card h3 {
+    color: #14532d;
+    margin: 18px 0 10px;
+}
+
+.card p {
+    color: #b91c1c;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+
+/* =========================
+   SELECT OPTIONS
+========================= */
+
+select {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid #ddd;
+    border-radius: 6px;
+
+    margin-bottom: 15px;
+
+    background: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+select:focus {
+    outline: 2px solid #14532d;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    width: 100%;
+
+    background: #14532d;
+    color: white;
+
+    border: none;
+    padding: 13px;
+
+    border-radius: 6px;
+    cursor: pointer;
+
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #b91c1c;
+}
+
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about {
+    background: #e8f5e9;
+    text-align: center;
+}
+
+.about h2 {
+    color: #14532d;
+    margin-bottom: 20px;
+    font-size: 30px;
+}
+
+.about p {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+
+/* =========================
+   NEW YEAR COUNTDOWN
+========================= */
+
+.countdown {
+    background-color: #b91c1c;
+    color: white;
+
+    text-align: center;
+    padding: 60px 20px;
+
+    width: 100%;
+}
+
+.countdown h2 {
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.countdown p {
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.countdown-box {
+    display: inline-block;
+
+    background: white;
+    color: #14532d;
+
+    padding: 25px 45px;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.countdown-units {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.countdown-unit {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 16px;
+}
+
+.countdown-unit span:first-child {
+    font-size: 35px;
+}
+
+.countdown-message {
+    font-family: Arial, sans-serif;
+    margin-top: 25px;
+    font-size: 22px;
+    color: white;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #14532d;
+    color: white;
+
+    text-align: center;
+    padding: 35px;
+}
+
+footer h2 {
+    margin-bottom: 15px;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+/* =========================
+   CHRISTMAS MEMORY GAME
+========================= */
+
+.game-page {
+    width: min(100% - 32px, 760px);
+    margin: 0 auto;
+    padding: 55px 0 70px;
+    text-align: center;
+}
+
+.game-intro h2 {
+    color: #14532d;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.game-intro p {
+    font-size: 17px;
+    margin-bottom: 28px;
+}
+
+.game-stats {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.game-stat {
+    min-width: 105px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 3px 12px #ddd;
+    color: #14532d;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.game-stat-label {
+    display: block;
+    margin-bottom: 5px;
+    color: #555;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 100px));
+    justify-content: center;
+    gap: 12px;
+}
+
+.memory-card {
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 3px solid #fff;
+    border-radius: 12px;
+    background: #14532d;
+    box-shadow: 0 3px 12px #ccc;
+    color: white;
+    font-size: 38px;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.memory-card:hover:not(:disabled) {
+    transform: translateY(-3px);
+    background: #1d6b3b;
+}
+
+.memory-card.is-revealed,
+.memory-card.is-matched {
+    background: white;
+    color: #333;
+}
+
+.memory-card.is-matched {
+    border-color: #14532d;
+    background: #e8f5e9;
+}
+
+.memory-card:focus-visible,
+.game-reset:focus-visible {
+    outline: 3px solid #facc15;
+    outline-offset: 3px;
+}
+
+.game-status {
+    min-height: 24px;
+    margin: 22px 0 16px;
+    color: #14532d;
+    font-weight: bold;
+}
+
+.game-reset {
+    display: block;
+    max-width: 220px;
+    margin: 0 auto;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 750px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        margin: 7px;
+    }
+
+    .hero h2 {
+        font-size: 32px;
+    }
+
+    .big-tree {
+        flex-direction: column;
+    }
+
+    .big-tree img {
+        width: 100%;
+        height: 320px;
+    }
+
+    .tree-info {
+        width: 100%;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+
+    .products {
+        gap: 20px;
+    }
+
+    .game-board {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        max-width: 420px;
+        margin: 0 auto;
+        gap: 9px;
+    }
+
+    .memory-card {
+        font-size: 32px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 350px;
+    }
+}
+
+
+/* SMALL PHONES */
+
+@media (max-width: 500px) {
+
+    .countdown {
+        padding: 45px 10px;
+    }
+
+    .countdown h2 {
+        font-size: 26px;
+    }
+
+    .countdown-box {
+        padding: 20px 15px;
+    }
+
+    .countdown-units {
+        gap: 15px;
+    }
+
+    .countdown-unit {
+        font-size: 11px;
+    }
+
+    .countdown-unit span:first-child {
+        font-size: 23px;
+    }
+
+    .countdown-message {
+        font-size: 18px;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    .game-page {
+        width: min(100% - 20px, 420px);
+        padding: 40px 0 55px;
+    }
+
+    .game-intro h2 {
+        font-size: 27px;
+    }
+
+    .game-stats {
+        gap: 8px;
+    }
+
+    .game-stat {
+        min-width: 0;
+        flex: 1;
+        padding: 10px 8px;
+        font-size: 18px;
+    }
+
+    .game-board {
+        gap: 7px;
+    }
+
+    .memory-card {
+        border-radius: 9px;
+        font-size: 28px;
+    }
+
+    .big-tree img {
+        height: 280px;
+    }
+}
